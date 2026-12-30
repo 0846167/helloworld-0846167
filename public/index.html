@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello World</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      gap: 24px;
+      padding: 20px;
+    }
+    h1 { font-size: 2.4rem; text-align: center; line-height: 1.6; }
+    .time {
+      font-size: 1.2rem;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 12px 24px;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body>
+  <h1>Hello World！我是软件工程2601班学生，我的第一个AI开发的网站</h1>
+  <div class="time" id="server-time">当前服务器时间：加载中…</div>
+
+  <script>
+    // 页面加载后请求服务器时间，显示当前服务器时间
+    fetch('/api/time')
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById('server-time').textContent = '当前服务器时间：' + data.time;
+      })
+      .catch(() => {
+        document.getElementById('server-time').textContent = '当前服务器时间：' + new Date().toLocaleString('zh-CN');
+      });
+  </script>
+</body>
+</html>
