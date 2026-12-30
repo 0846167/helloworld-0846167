@@ -1,12 +1,6 @@
 {
   "name": "helloworld",
   "version": "1.0.0",
-  "description": "练习一：Node.js Hello World 网站",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js"
-  },
-  "engines": {
-    "node": ">=18"
-  }
+  "description": "练习一：Hello World 网站",
+  "private": true
 }
